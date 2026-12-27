@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F7F7F5;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EFEFEC;
+  --text-primary: #141414;
+  --text-secondary: #585854;
+  --text-muted: #84847E;
+  --border-hairline: #E0E0DC;
+  --border-strong: #141414;
+  --surface-inverse: #141414;
+  --text-inverse: #F7F7F5;
+  --accent-violet: #6D3BF0;
+  --accent-violet-soft: #7C4DFF;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #141414;
+  --bg-elevated: #1B1B1B;
+  --bg-subtle: #20201E;
+  --text-primary: #F5F5F3;
+  --text-secondary: #B4B4AE;
+  --text-muted: #7C7C76;
+  --border-hairline: #2A2A27;
+  --border-strong: #F5F5F3;
+  --surface-inverse: #F5F5F3;
+  --text-inverse: #141414;
+  --accent-violet: #7C4DFF;
+  --accent-violet-soft: #8E64FF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background-color: var(--surface-inverse);
+    color: var(--text-inverse);
+  }
+}
+
+.font-display {
+  font-family: 'Anton', Impact, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-editorial {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-script {
+  font-family: 'Caveat', cursive;
+}
+
+/* Subtle diagonal split clip for closing CTA banner (matching reference screenshot) */
+.cta-diagonal-dark {
+  clip-path: polygon(0 0, 88% 0, 0 56%);
+}
+
+@media (min-width: 768px) {
+  .cta-diagonal-dark {
+    clip-path: polygon(0 0, 82% 0, 0 64%);
+  }
+}
+
+/* Thin custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
